@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Rate Calculator</title>
+</head>
+
+<body>
+
+    <h1>Viknesh A</h1>
+
+    <h1>26011070</h1>
+
+    <h2>CHURN RATE CALCULATOR</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>customer lost</label>
+        <input type="number" name="customer_lost"
+               step="any" required>
+
+        <br><br>
+
+        <label>initial customer</label>
+        <input type="number" name="initial_customer"
+               step="any" required>
+
+        <br><br>
+
+        <button type="submit">calculate</button>
+
+        <br><br>
+
+        <label>Churn Rate</label>
+        <input type="text" value="{{ result }}" readonly>
+
+    </form>
+
+</body>
+</html>
