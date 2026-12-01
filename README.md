@@ -106,20 +106,6 @@ def churn_rate(request):
             {'customer_lost':customer_lost,'initial_customer':initial_customer, 'rate':rate}`
     )
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 urls.py
 
 from django.contrib import admin
