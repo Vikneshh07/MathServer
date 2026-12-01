@@ -1,13 +1,13 @@
 # Ex.03 Design a Website for Server Side Processing
-## Date: 30/11/2026
+## Date: 1/12/2026
 
 ## AIM:
 To create a web page to calculate Churn Rate using server-side scripts.
 
 ## FORMULA:
 Churn Rate = (CustLost / InitCust) * 100
-<br> InitCust --> Initial Customers Count
-<br> CustLost --> Customers Lost Count
+<br> InitCust = Initial Customers Count
+<br> CustLost = Customers Lost Count
 
 ## DESIGN STEPS:
 
@@ -47,7 +47,7 @@ Publish the website in Localhost.
 ```
 churn.html
 
-<!DOCTYPE html>
+
 <html>
 <head>
     <title>Churn Rate Calculator</title>
@@ -66,13 +66,13 @@ churn.html
 
         <label>customer lost</label>
         <input type="number" name="customer_lost"
-               step="any" required>
+
 
         <br><br>
 
         <label>initial customer</label>
         <input type="number" name="initial_customer"
-               step="any" required>
+
 
         <br><br>
 
@@ -87,67 +87,49 @@ churn.html
 
 </body>
 </html>
-```
-```
+
 views.py
 
 from django.shortcuts import render
 
 def churn_rate(request):
-    result = ""
+    customer_lost = float(request.Post.get('customer_lost','0'))
+    initial_customer = float(request.Post.get('initial_customer','0'))
 
-    if request.method == "POST":
-        try:
-            customer_lost = float(request.POST.get('customer_lost'))
-            initial_customer = float(request.POST.get('initial_customer'))
+    rate = customer_lost*initial_customer if request.method== 'Post' else 0
+    print("Customer lost=", customer_lost)
+    print("Initial customer=" initial_customer)
+    print("Churn rate =", rate)
+    return render(
+            request,
+            'myapp/churn.html',
+            {'customer_lost':customer_lost,'initial_customer':initial_customer, 'rate':rate}`
+    )
 
-            print("\n------ CHURN RATE CALCULATOR ------")
-            print("Customer Lost:", customer_lost)
-            print("Initial Customer:", initial_customer)
 
-            if initial_customer <= 0:
-                result = "Initial customer must be greater than zero"
-                print("Error:", result)
 
-            elif customer_lost < 0:
-                result = "Customer lost cannot be negative"
-                print("Error:", result)
 
-            else:
-                churn = (customer_lost / initial_customer) * 100
-                result = f"{churn:.2f}%"
 
-                print("Churn Rate:", result)
 
-            print("-----------------------------------\n")
 
-        except (ValueError, TypeError):
-            result = "Please enter valid numbers"
-            print("Error:", result)
 
-    return render(request, 'myapp/churn.html', {'result': result})
-```
-```
-calz/urls.py
+
+
+
+
+
+
+
+urls.py
 
 from django.contrib import admin
 from django.urls import path, include
+from churn import views
 
 urlpatterns = [
     path('', include('myapp.urls')),
 ]
 
-```
-
-```
-myapp/urls.py
-
-from django.urls import path
-from . import views
-
-urlpatterns = [
-    path('', views.churn_rate, name='churn_rate'),
-]
 ```
 
 
